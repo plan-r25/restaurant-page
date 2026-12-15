@@ -1,41 +1,30 @@
-import "./style.css"
-import image from "./images/intro.png";
 
-import { loadContact } from "./about.js";
-import { loadMenu } from "./menu.js";
+import headerImg from "./images/intro.png";
+
 import { loadHome } from "./home.js";
+import { loadMenu } from "./menu.js";
+import { loadAbout } from "./about.js";
 
-const cnt = document.querySelector("#content");
-const btns = document.querySelectorAll("button");
 
-btns.forEach(btn => {
+const header = document.querySelector("header");
+const content = document.querySelector("#content");
+const buttons = document.querySelectorAll("button");
+
+buttons.forEach(btn => {
   btn.addEventListener("click", (e) => {
-    console.log(e.target.textContent);
-    if (e.target.textContent === 'Home') {
-      cnt.replaceChildren();
-      cnt.appendChild(loadHome);
-    } else if (e.target.textContent === 'Menu') {
-      cnt.replaceChildren();
-      loadMenu();
+    if (e.target.textContent === "Home") {
+      content.replaceChildren();
+      content.appendChild(loadHome());
+    } else if (e.target.textContent === "Menu") {
+      content.replaceChildren();
+      content.appendChild(loadMenu());
     } else {
-      cnt.replaceChildren();
-      cnt.appendChild(loadContact);
+      content.replaceChildren();
+      content.appendChild(loadAbout());
     }
   })
 })
 
 const img = document.createElement("img");
-img.src = image;
-
-const head = document.querySelector("header");
-
-head.appendChild(img);
-
-console.log("plan2");
-
-
-// cnt.appendChild(loadContact);
-// cnt.appendChild(loadMenu);
-// cnt.appendChild(loadHome);
-
-
+img.src = headerImg;
+header.appendChild(img);
