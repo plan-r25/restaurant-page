@@ -1,14 +1,14 @@
 import "./menuStyle.css";
 
-import paniPuri from "./imagegs/pani-puri.jpg";
+import paniPuri from "./images/pani-puri.jpg";
 import pannerTika from "./images/panner-t.jpg";
 
 import masalaDosa from "./images/masala-d.jpg";
 import puri from "./images/puri.jpg"; //chole bhaturi
 
-import butterChciken from "./imagegs/puri.jpg";
+import butterChicken from "./images/puri.jpg";
 import biryani from "./images/bir.jpg";
-import rojanJosh from "./images/rogan-josh.jpg";
+import roganJosh from "./images/rogan-josh.jpg";
 import dalMakhani from "./images/dalMakhani.jpg";
 
 import gulabJamun from "./images/gulab-jamun.jpg";
@@ -58,17 +58,36 @@ function createEl(tag, { className, text, ...attributes } = {}, ...childeren) {
   if (text !== undefined) node.textContent = text;
 
   for (const [name, value] of Object.entries(attributes)) {
-    node.attribute(name, value);
+    node.setAttribute(name, value)
   }
 
   node.append(...childeren.flat().filter(Boolean));
   return node;
 }
 
+function createMenu(item) {
+  return createEl("div", { className: "parent-card" }, 
+    createEl("div", { className: "card"},
+      createEl("h1", { className: "dish-name", text: item.dish }),
+      createEl("p", { className: "dish-des", text: item.des }),
+      createEl("p", { className: "dish-price", text: item.price }),
+      createEl("img", { className: "dish-img", src: item.img }),
+    ),
+  );
+}
+
+function createSection(category) {
+  return createEl("div", { className: "menu-section" },
+    createEl("h1", { className: "section-title", textt: category.title }),
+    createEl("div", { className: "cards" },
+      category.items.map(createMenu),
+    ),
+  );
+}
+
 function h() {
-  return createEl("div", {className: "card1&2" },
-      ...starters.items.map(item => createMenu(item)),
-      ...desserts.items.map(item => createMenu(item))
+  return createEl("div", {className: "menu" },
+    [starters, second, main, desserts].map(createSection)
   );
 }
 
