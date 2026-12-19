@@ -1,0 +1,198 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: #14342b;
+}
+
+.menu {
+  --green: #14342b;
+  --ivory: #f3ebdd;
+  --muted: #b4c4ba;
+  --marigold: #f2b134;
+  --rule: rgba(243, 235, 221, 0.28);
+
+  max-width: 900px;
+  margin: 0 auto 40px;
+  padding: 24px clamp(16px, 4vw, 48px) 48px;
+  background: var(--green);
+  color: var(--ivory);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+/*  section title */
+.menu-section + .menu-section {
+  margin-top: 56px;
+}
+
+.section-title {
+  margin: 24px 0 8px;
+  text-align: center;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: 0.01em;
+  color: var(--marigold);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  height: 2px;
+  width: 100%;
+  margin: 12px auto 0;
+  background: var(--rule);
+}
+
+/*  dish cards  */
+.cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  align-items: center;
+  gap: clamp(20px, 4vw, 44px);
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-card:last-child {
+  border-bottom: none;
+}
+
+/* every second dish flips: image left, text right */
+.menu-card:nth-child(even) {
+  grid-template-columns: 190px 1fr;
+}
+
+.menu-card:nth-child(even) .dish-img {
+  order: -1;
+}
+
+/*  text */
+.dish-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.dish-name {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+/* dotted line between name and price, like a printed menu */
+.dish-leader {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 2px dotted var(--rule);
+  transform: translateY(-4px);
+}
+
+.dish-price {
+  margin: 0;
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--marigold);
+  white-space: nowrap;
+}
+
+.dish-des {
+  margin: 10px 0 0;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* image: arch window  */
+.menu-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px 8px 8px 8px;
+  border: 3px solid var(--marigold);
+  padding: 4px;
+  background: var(--green);
+  align-self: center;
+}
+
+/*  small screens  */
+@media (max-width: 560px) {
+  .menu-card,
+  .menu-card:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .menu-card > img,
+  .menu-card:nth-child(even) .dish-img {
+    order: -1;
+    width: 150px;
+    justify-self: center;
+  }
+}
+
+/*  large screens: two dishes side by side  */
+@media (min-width: 1000px) {
+  .menu {
+    max-width: 1280px;
+    padding-inline: clamp(32px, 5vw, 72px);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(40px, 5vw, 80px);
+  }
+
+  /* no zig-zag in two columns: text left, image right everywhere */
+  .menu-card,
+  .menu-card:nth-child(even) {
+    grid-template-columns: 1fr 150px;
+    gap: 24px;
+  }
+
+  .menu-card:nth-child(even) .dish-img {
+    order: 0;
+  }
+
+  /* keep the divider only between rows, not under the last row */
+  .menu-card:last-child,
+  .menu-card:nth-last-child(2):nth-child(odd) {
+    border-bottom: none;
+  }
+}
+
+/* very wide monitors */
+@media (min-width: 1700px) {
+  .menu {
+    max-width: 1500px;
+  }
+
+  .menu-card,
+  .menu-card:nth-child(even) {
+    grid-template-columns: 1fr 180px;
+  }
+
+  .dish-name {
+    font-size: 1.6rem;
+  }
+
+  .dish-des {
+    font-size: 1.05rem;
+  }
+}

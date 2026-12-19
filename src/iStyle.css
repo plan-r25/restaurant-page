@@ -1,0 +1,81 @@
+:root {
+  --header-h: 250px; /* full image height */
+  --bar-h: 64px;     /* strip of the header that stays visible while scrolling */
+}
+
+header {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+
+  max-height: var(--header-h);
+  margin-bottom: 5px;
+
+  /* stick the header, but slide it up so only the bottom strip
+     (the nav buttons) stays pinned to the top of the screen */
+  position: sticky;
+  top: calc(var(--bar-h) - var(--header-h));
+  z-index: 100;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+header > img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: var(--header-h);
+
+  object-fit: cover;
+  object-position: center top;
+
+  z-index: 0;
+}
+
+header > nav {
+  grid-area: 1 / 1;
+  z-index: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: end;
+  height: var(--bar-h);
+  gap: 22px;
+}
+
+nav button {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 5px 32px;
+  font-family: monospace;
+  font-size: 30px;
+  cursor: pointer;
+
+  background: #f3ebdd;
+  color: #14342b;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+nav button:hover {
+  background: #f7d27a;
+  transform: translateY(-2px);
+}
+
+nav button.active {
+  background: #f2b134;
+  border-color: #14342b;
+  font-weight: bold;
+}
+
+nav button:focus-visible {
+  outline: 3px solid #14342b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav button {
+    transition: none;
+  }
+  nav button:hover {
+    transform: none;
+  }
+}

@@ -1,3 +1,4 @@
+import "./iStyle.css";
 
 import headerImg from "./images/intro.png";
 
@@ -12,6 +13,14 @@ const buttons = document.querySelectorAll("button");
 
 buttons.forEach(btn => {
   btn.addEventListener("click", (e) => {
+    // mark the clicked nav button as the current page
+    buttons.forEach(b => {
+      b.classList.remove("active");
+      b.removeAttribute("aria-current");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-current", "page");
+
     if (e.target.textContent === "Home") {
       content.replaceChildren();
       content.appendChild(loadHome());

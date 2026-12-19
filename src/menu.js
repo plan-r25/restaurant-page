@@ -1,12 +1,13 @@
 import "./menuStyle.css";
 
+
 import paniPuri from "./images/pani-puri.jpg";
 import pannerTika from "./images/panner-t.jpg";
 
 import masalaDosa from "./images/masala-d.jpg";
 import puri from "./images/puri.jpg"; //chole bhaturi
 
-import butterChicken from "./images/puri.jpg";
+import butterChicken from "./images/butter-c.jpg";
 import biryani from "./images/bir.jpg";
 import roganJosh from "./images/rogan-josh.jpg";
 import dalMakhani from "./images/dalMakhani.jpg";
@@ -45,7 +46,7 @@ const main = {
 const desserts = {
   title: "Desserts",
   items: [
-    { img: gulabJamun, dish: "Panner Tika", des: "Soft, golden-brown milk dumplings deep-fried and soaked in a warm rosewater and cardamom sugar syrup.", price: "₹100" },
+    { img: gulabJamun, dish: "Gulab Jamun", des: "Soft, golden-brown milk dumplings deep-fried and soaked in a warm rosewater and cardamom sugar syrup.", price: "₹100" },
     { img: rasmalai, dish: "Rasmalai", des: "Delicate, spongy cottage cheese patties steeped in chilled, saffron-infused sweet milk and topped with crushed pistachios and almonds.", price: "₹130" },
   ],
 }
@@ -66,29 +67,40 @@ function createEl(tag, { className, text, ...attributes } = {}, ...childeren) {
 }
 
 function createMenu(item) {
-  return createEl("div", { className: "parent-card" }, 
-    createEl("div", { className: "card"},
-      createEl("h1", { className: "dish-name", text: item.dish }),
-      createEl("p", { className: "dish-des", text: item.des }),
+  return createEl("article", { className: "menu-card" }, 
+    createEl("div", { className: "menu-info"},
+      createEl("div", { className: "dish-head" },
+      createEl("h3", { className: "dish-name", text: item.dish }),
+      createEl("span", { className: "dish-leader", "aria-hidden": "true" }),
       createEl("p", { className: "dish-price", text: item.price }),
-      createEl("img", { className: "dish-img", src: item.img }),
+      ),
+      createEl("p", { className: "dish-des", text: item.des }),
     ),
+    createEl("img", { className: "dish-img", src: item.img, alt: item.dish }),
   );
 }
 
 function createSection(category) {
-  return createEl("div", { className: "menu-section" },
-    createEl("h1", { className: "section-title", textt: category.title }),
+  return createEl("section", { className: "menu-section" },
+    createEl("h1", { className: "section-title", text: category.title }),
     createEl("div", { className: "cards" },
       category.items.map(createMenu),
     ),
   );
 }
 
-function h() {
+function menuPage() {
   return createEl("div", {className: "menu" },
     [starters, second, main, desserts].map(createSection)
   );
 }
 
-export const loadMenu = h;
+export const loadMenu = menuPage;
+
+// Menu (class) is the whole menu page
+
+// Menu section (class) is the parent of section title and cards
+
+// Section title is for category title
+
+// Cards (class) 
