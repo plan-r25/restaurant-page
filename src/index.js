@@ -11,6 +11,8 @@ const header = document.querySelector("header");
 const content = document.querySelector("#content");
 const buttons = document.querySelectorAll("button");
 
+content.appendChild(loadHome());
+
 buttons.forEach(btn => {
   btn.addEventListener("click", (e) => {
     // mark the clicked nav button as the current page

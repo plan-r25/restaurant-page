@@ -33,6 +33,7 @@ body {
   padding: 0;
 }
 
+
 #content .home-div {
   display: grid;
 }
@@ -92,7 +93,7 @@ body {
   align-items: center;
   gap: clamp(40px, 6vw, 72px);
   padding: clamp(32px, 6vw, 72px) clamp(16px, 4vw, 48px);
-  background: var(--muted);
+  background: white;
   color: black;
   font-family: var(--font-body);
   line-height: 1.6;
@@ -106,7 +107,6 @@ body {
   height: auto;
   object-fit: cover;
   border-radius: 0;
-  border: 3px solid var(--marigold);
   padding: 4px;
   background: var(--green);
 }
@@ -239,7 +239,7 @@ body {
   height: var(--banner-height);
   object-fit: cover;
   object-position: center bottom;
-  border-top: 4px solid var(--marigold);
+  border-top: 4px solid black;
 }
 
 /* the banner has no text, so hide its empty heading wrapper */
